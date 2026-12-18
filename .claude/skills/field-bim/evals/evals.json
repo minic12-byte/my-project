@@ -1,0 +1,28 @@
+{
+  "skill_name": "field-bim",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Export column setting-out points from model.ifc for the surveyor, whose controller reads northing first.",
+      "expected_output": "Runs setting_out.py with --class IfcColumn, --columns id,N,E,Z,desc, --prefix-storey and --require-georef, checks the stderr first point and duplicate-id or coincident-point warnings, and asks to check two or three points against control before setting out.",
+      "files": [],
+      "assertions": [
+        "Puts northing before easting with --columns or states the column order",
+        "Checks or resolves duplicate point ids",
+        "Checks the georeference (map conversion) and the first point on stderr",
+        "Asks to verify points against known control points"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which field app should we use on site?",
+      "expected_output": "Asks what the site needs and what CDE is used, compares a few options on offline mode, IFC and BCF support, forms, subcontractor licences and data export, using current product names (Forma Build, formerly Autodesk Build).",
+      "files": [],
+      "assertions": [
+        "Starts from the site team's needs",
+        "Compares on offline use, BCF, forms and licences",
+        "Uses current product names"
+      ]
+    }
+  ]
+}

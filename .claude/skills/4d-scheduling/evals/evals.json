@@ -1,0 +1,27 @@
+{
+  "skill_name": "4d-scheduling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Link our P6 export (tasks.csv with WBS summary rows and milestones) to model.ifc and write a 4D IFC.",
+      "expected_output": "Runs link_schedule.py with the date format of the export and a type column for summary and milestone rows, reports links per task and every finding, writes the IFC with --write-ifc, and says that it holds dates, outputs and finish-to-start links only.",
+      "files": [],
+      "assertions": [
+        "Gives the exact link_schedule.py command with --date-format matching the export",
+        "Handles summary and milestone rows (type column) instead of reporting them as tasks without elements",
+        "Lists unlinked elements and asks for accepted exceptions with reasons",
+        "States that the IFC has no calendar or WBS and the scheduling tool stays master"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can I import our Primavera P6 XML directly into Navisworks TimeLiner?",
+      "expected_output": "Says P6 XML is not a TimeLiner data source; suggests CSV export from P6, MS Project or MPX, or P6 Web Services, and cites the Navisworks help.",
+      "files": [],
+      "assertions": [
+        "Says P6 XML is not a TimeLiner data source",
+        "Offers CSV, MPX or P6 Web Services as the route"
+      ]
+    }
+  ]
+}

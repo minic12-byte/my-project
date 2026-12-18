@@ -1,0 +1,27 @@
+{
+  "skill_name": "progress-tracking",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write this week's progress.csv into model.ifc. The data date is 2027-01-31.",
+      "expected_output": "Runs progress_to_ifc.py with --data-date and the agreed status list, reports future dates, finish-before-start and statuses without finish dates as data errors, and keeps the CSV as master.",
+      "files": [],
+      "assertions": [
+        "Passes --data-date and the agreed status values",
+        "Reports date logic errors instead of writing them as progress",
+        "Never overwrites the input model (uses -o)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What percent complete are the drywall partitions on level 3?",
+      "expected_output": "Uses a rule of credit for drywall milestones with progress_summary.py weighted by area, reports the elements without status or weight, and states the basis; for late-stage schedule performance mentions SPI(t) rather than SPI.",
+      "files": [],
+      "assertions": [
+        "Uses a rule of credit (milestones or 0/50/100), not element counts alone",
+        "Weights by a quantity such as area and states the basis",
+        "Reports elements with no status or no weight"
+      ]
+    }
+  ]
+}

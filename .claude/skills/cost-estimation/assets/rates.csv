@@ -1,0 +1,3 @@
+key,quantity,code,description,unit,rate,source,date,currency
+WAL-EXT-200,NetVolume_m3,C-WALL-200,Concrete wall 200 mm incl. reinforcement allowance,m3,0,Unverified - fill in,,
+WAL-EXT-200,NetSideArea_m2,F-WALL,Formwork to walls both faces,m2,0,Unverified - fill in,,

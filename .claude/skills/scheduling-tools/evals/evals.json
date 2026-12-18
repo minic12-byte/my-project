@@ -1,0 +1,26 @@
+{
+  "skill_name": "scheduling-tools",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We converted source.xer to MS Project (converted.xml). Check nothing was lost.",
+      "expected_output": "Runs schedule_compare.py with --match name (IDs change across tools), reports counts, relationship pairs, constraints, calendars and the critical set, and lists the manual checks left (holidays, path order, codes).",
+      "files": [],
+      "assertions": [
+        "Uses --match name or explains when to use code",
+        "Reports relationship pairs added or removed",
+        "Lists the steps the script cannot check"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "P6 or Asta for a mid-size contractor?",
+      "expected_output": "Compares the tools on contract requirements first, then team skill and exchange formats, and says pricing must be checked with vendors.",
+      "files": [],
+      "assertions": [
+        "Puts the contract or client requirement first",
+        "Does not quote prices as fact"
+      ]
+    }
+  ]
+}

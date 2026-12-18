@@ -1,0 +1,2 @@
+event_id,description,cause,party_at_risk,contract_clause,knowledge_date,notice_due_date,notice_date,notice_ref,start_date,end_date,window,affected_activities,on_critical_path,est_delay_days,days_unit,mitigation,records,status,notes
+DE-001,,,,,,,,,,,,,,,calendar,,,open,

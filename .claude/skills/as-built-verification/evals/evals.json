@@ -1,0 +1,38 @@
+{
+  "skill_name": "as-built-verification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Compare the slab scan with the model: tolerance +5 / -10 mm, 95 % of points must pass.",
+      "expected_output": "Gives the CloudCompare C2M command with -MAX_DIST, runs deviation_classes.py with --tolerance-plus 0.005 --tolerance-minus 0.010 --max-out-percent 5, reports classes, P95 and the verdict, and checks that the sign follows the mesh normals.",
+      "files": [],
+      "assertions": [
+        "Uses asymmetric tolerances with the correct sides",
+        "Applies the 95 % acceptance rule (--max-out-percent 5)",
+        "Reports P95 or percentiles, not only the mean",
+        "Mentions checking the sign (normals) on a known element"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Everything was within tolerance in the deviation report, so the MEP installation is complete, right?",
+      "expected_output": "Says cloud-to-mesh cannot see elements that have no points; runs a coverage check per element (deviation_by_element.py with --elements) before claiming completeness.",
+      "files": [],
+      "assertions": [
+        "Explains that elements without scan points show no deviation",
+        "Recommends a per-element coverage check",
+        "Does not confirm completion from the deviation report alone"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our scanner is accurate to 8 mm and the tolerance is 10 mm. Can we accept the wall?",
+      "expected_output": "Says the measurement uncertainty is too close to the tolerance (rule of thumb 1:3 to 1:4), so the result is not proven; recommends a more accurate method or a total station check.",
+      "files": [],
+      "assertions": [
+        "Compares scan accuracy with the tolerance",
+        "Calls the result not proven rather than pass"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "cost-estimation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Price qto.csv with rates.csv. The rates come from a supplier in another country and some cells read 1,234.",
+      "expected_output": "Refuses to guess the 1,234 values, asks whether the comma is a decimal or thousands separator (or runs with --decimal-comma/--thousands-comma after confirming), checks currency and rate dates, and reports zero, stale or unmapped rates before giving a total.",
+      "files": [],
+      "assertions": [
+        "Does not silently read 1,234 as 1234 or 1.234: asks or states the chosen separator",
+        "Mentions currency and does not add amounts in different currencies",
+        "Reports unmapped, zero or stale rates as findings",
+        "States the price base date of the estimate"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Give me a concept estimate for a 12,000 m2 office from the massing model.",
+      "expected_output": "Gives a cost per m2 benchmark estimate labelled with its estimate class and an indicative wide range, the price base date and currency, separate contingency from the risk basis, and lists assumptions and exclusions; no investment advice.",
+      "files": [],
+      "assertions": [
+        "States the estimate class or level and that the range is indicative",
+        "States the price base date and currency",
+        "Keeps contingency and escalation as separate lines with their basis",
+        "Lists assumptions and exclusions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our estimate rose 8 % between model revisions. Explain why.",
+      "expected_output": "Compares quantities first (qto_compare.py), then amounts (cost_from_qto.py --compare), lists the items that moved most with the model change behind them, and separates quantity changes from rate changes.",
+      "files": [],
+      "assertions": [
+        "Compares quantities before amounts",
+        "Lists the items with the largest change, largest first",
+        "Separates quantity-driven from rate-driven change"
+      ]
+    }
+  ]
+}

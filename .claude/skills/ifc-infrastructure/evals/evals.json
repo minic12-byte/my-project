@@ -1,0 +1,38 @@
+{
+  "skill_name": "ifc-infrastructure",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our exporter places IfcAlignment only in the IfcRoad with IfcRelContainedInSpatialStructure. The viewer shows it fine. Is the file valid?",
+      "expected_output": "No: ALB004 requires IfcRelAggregates to IfcProject (directly or via one parent alignment); spatial referencing is in addition. ifc_alignment_info.py reports not-in-project.",
+      "files": [],
+      "assertions": [
+        "Says it fails ALB004",
+        "Says the alignment must be aggregated to IfcProject with IfcRelAggregates",
+        "Says a viewer showing it is not proof of validity"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have a horizontal-only alignment and a child alignment that reuses the horizontal with its own vertical profile. Which layout combinations are allowed?",
+      "expected_output": "ALB031: H, H+V, H+V+C. ALB032: parent holds only H, children V or V+C, one level deep. Horizontal-only is valid (info no-vertical).",
+      "files": [],
+      "assertions": [
+        "States horizontal-only is allowed",
+        "States the parent holds only the horizontal and the child only vertical (+ cant)",
+        "Mentions ALB031 and ALB032"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The validation service reports ALB012 on our PARABOLICARC segments with RadiusOfCurvature 1250 on a crest. What should it be?",
+      "expected_output": "R = HorizontalLength / (EndGradient - StartGradient), negative on a crest, gradients as ratios; tolerance 1e-3 in file units.",
+      "files": [],
+      "assertions": [
+        "Gives the formula HorizontalLength / (EndGradient - StartGradient)",
+        "Says the value is negative on a crest",
+        "Says gradients are ratios, not percent"
+      ]
+    }
+  ]
+}

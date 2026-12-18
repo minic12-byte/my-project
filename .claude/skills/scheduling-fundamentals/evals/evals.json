@@ -1,0 +1,27 @@
+{
+  "skill_name": "scheduling-fundamentals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Do a critical path test on update07.xer: delay A1040 by 10 days.",
+      "expected_output": "Runs cpm_calc.py update07.xer --delay A1040=10, reports how far the finish moved against the expected movement (10 days less float), names the driving path, and says to confirm in P6.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/cpm_calc.py with --delay A1040=10",
+        "Reports finish movement and expected movement",
+        "States the result approximates the scheduler and must be confirmed in the native tool"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our critical path stops halfway through the project. Why?",
+      "expected_output": "Gives the likely causes (open ends, dangling SS/FF, constraints, LOE, levelling) and how to check each, suggesting cpm_calc.py for open ends and the driving path.",
+      "files": [],
+      "assertions": [
+        "Mentions open ends or dangling activities",
+        "Mentions constraints",
+        "Gives a way to check each cause"
+      ]
+    }
+  ]
+}

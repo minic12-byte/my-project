@@ -1,0 +1,29 @@
+{
+  "skill_name": "site-logistics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check whether our luffing crane at (25, 40) can place every precast column and beam. Chart attached with hook heights.",
+      "expected_output": "Runs crane_reach.py with --crane-type luffing, the chart with hook_height_m, a density map per material or weight quantities, rigging and a factor, and --critical; reports overloads, lifts inside the minimum radius, hook-height failures and critical lifts, and says it screens and a competent person makes the lifting plan.",
+      "files": [],
+      "assertions": [
+        "Uses --crane-type luffing or a minimum radius so lifts near the mast are not given the first chart value",
+        "Uses per-material density or weight quantities, not one density for steel and concrete",
+        "Adds rigging weight and flags critical lifts above a stated utilisation",
+        "States that the lifting plan is designed and approved by a competent person"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan the site layout for the frame phase.",
+      "expected_output": "Gives a phased layout with gates, routes, laydown inside crane reach, offices outside fall zones, crane selection from the heaviest lift at the longest radius, wind limits for large-area loads, and the permits needed under local rules.",
+      "files": [],
+      "assertions": [
+        "Covers gates and turning paths, laydown, welfare and pedestrian separation",
+        "Bases crane choice on the heaviest lift at the longest radius and the hook height",
+        "Mentions wind or sail-area limits for large panels",
+        "Lists permits and inspections without citing a specific national law"
+      ]
+    }
+  ]
+}

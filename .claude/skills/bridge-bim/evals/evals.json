@@ -1,0 +1,27 @@
+{
+  "skill_name": "bridge-bim",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Compute the bearing line end points for pier P2 at displayed station 2+350 (after a station equation), skew 20 degrees, deck width 12.5 m, from road.xml.",
+      "expected_output": "place_by_station.py road.xml bearings.csv --station-equations with skew_deg and width columns (or --width 12.5); explains skew from the normal, positive clockwise; outputs left/right ends.",
+      "files": [],
+      "assertions": [
+        "Uses --station-equations for displayed stations",
+        "Gives the skew in a skew_deg column measured from the normal to the alignment",
+        "Mentions left_ and right_ end coordinates in the output"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Should the camber values in our girder model be the shape after prestress?",
+      "expected_output": "Camber needs a stated reference state (fabrication shape, after prestress, final after creep and shrinkage at a time) and owner; agree it; values without state put the deck at the wrong level.",
+      "files": [],
+      "assertions": [
+        "Lists the reference states (fabrication, after prestress, final)",
+        "Says the owner of the camber values must be recorded",
+        "Does not pick one state without asking about the contract or design"
+      ]
+    }
+  ]
+}
