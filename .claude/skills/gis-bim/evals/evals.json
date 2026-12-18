@@ -1,0 +1,39 @@
+{
+  "skill_name": "gis-bim",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our site grid is a local transverse Mercator zone with no EPSG code. How do we write the CRS in an IFC 4.3 model so the buildingSMART validation service accepts it?",
+      "expected_output": "IfcProjectedCRS.Name = 'WKT' with an attached IfcWellKnownText holding the full WKT; MapProjection, MapZone, MapUnit filled; cites GRF006; warns that IFC4 cannot do this and that custom names or URN forms fail.",
+      "files": [],
+      "assertions": [
+        "Says Name must be exactly 'WKT'",
+        "Says to attach an IfcWellKnownText with the WKT definition",
+        "Mentions rule GRF006",
+        "Does not recommend a custom CRS name or a urn:ogc form as acceptable"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "georef_check.py says unit-scale on our Revit IFC: project unit 0.001 m, map unit METRE, Scale 1.0. What is wrong and what is the right value?",
+      "expected_output": "Scale must convert project units to map units: 0.001; with 1.0 the model lands 1000 times too far from the false origin; GRF005; never put a grid factor into Scale (use IfcMapConversionScaled FactorX/Y).",
+      "files": [],
+      "assertions": [
+        "Gives Scale 0.001",
+        "Explains Scale converts project length unit to map unit",
+        "Says a grid-to-ground factor belongs in IfcMapConversionScaled FactorX/FactorY, not Scale"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our 3 km rail model measures 0.4 m longer than the surveyor's grid distances. Why, and should the model be on grid or ground?",
+      "expected_output": "Combined scale factor = point scale factor x elevation factor; run crs_probe.py with --origin and --geoid-separation to get mm/km; decide grid vs ground in the BEP; ground factor goes in IfcMapConversionScaled.",
+      "files": [],
+      "assertions": [
+        "Names the combined scale factor (point scale x elevation factor)",
+        "Suggests running crs_probe.py with the project origin",
+        "Says the decision goes in the BEP"
+      ]
+    }
+  ]
+}

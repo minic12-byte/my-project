@@ -1,0 +1,28 @@
+{
+  "skill_name": "schedule-risk-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me the P80 finish date for update07.xer. Use a 0.95/1/1.25 range on everything.",
+      "expected_output": "Checks or recommends checking the network first, runs qsra.py with --default-range 0.95,1,1.25 and a fixed seed, reports P50/P80 against the deterministic date, the criticality index, and states the independence assumption makes P80 optimistic.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/qsra.py with --default-range 0.95,1,1.25",
+        "Reports P50 and P80",
+        "Reports the seed and iterations",
+        "States that durations were sampled without correlation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What is the chance we finish by 2027-12-31? Here are ranges.csv and risks.csv.",
+      "expected_output": "Runs qsra.py with --ranges, --risks and --target 2027-12-31, reports the probability and the top drivers, and lists inputs and assumptions.",
+      "files": [],
+      "assertions": [
+        "Uses --ranges, --risks and --target",
+        "Reports a probability as a percentage",
+        "Lists the assumptions behind the result"
+      ]
+    }
+  ]
+}

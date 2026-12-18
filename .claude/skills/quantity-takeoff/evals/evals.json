@@ -1,0 +1,29 @@
+{
+  "skill_name": "quantity-takeoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Take off concrete volumes by storey from model-rev4.ifc for the QS. Some walls were exported without base quantities.",
+      "expected_output": "Runs qto_from_ifc.py with --group-by class,type,storey and --require NetVolume, reports totals in m3 with the elements counted, names the groups where count_missing or missing_NetVolume is above zero, and says the totals are short until those are fixed.",
+      "files": [],
+      "assertions": [
+        "Runs qto_from_ifc.py (or states the exact command) with --require NetVolume or an equivalent check",
+        "Reports volumes in m3 (SI) with the unit in the column or text",
+        "Names the elements or groups missing quantities instead of issuing the total as complete",
+        "States the measurement method or asks which one applies (net or gross)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have takeoffs for revision 3 and revision 4 as CSV. What changed?",
+      "expected_output": "Runs qto_compare.py rev3.csv rev4.csv with a key and tolerance, lists the items over tolerance and the new and removed items largest first, and asks for the model change behind each large movement.",
+      "files": [],
+      "assertions": [
+        "Uses qto_compare.py or an item-by-item comparison keyed on class, type and storey",
+        "Reports percent change per item and flags those above a stated tolerance",
+        "Lists new and removed items separately",
+        "Asks for or names the model change that explains the largest movements"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "skill_name": "earthworks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The contractor claims 12,350.27 m3 of cut on a 2 ha site from a drone survey with 4 cm vertical RMSE. How precise is that number?",
+      "expected_output": "Survey error dominates: 2 ha x 4 cm = 800 m3 order of uncertainty from systematic bias; do not report beyond that precision; state accuracy, method and date with payment volumes.",
+      "files": [],
+      "assertions": [
+        "Computes an uncertainty of the order of area x vertical accuracy (about 800 m3)",
+        "Says not to report more precision than that",
+        "Asks for survey date, method and accuracy with the volume"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Give me a mass haul diagram from our section volume report (station, cut area, fill area) with a 300 m free haul.",
+      "expected_output": "Run mass_haul.py sections.csv --fill-factor ... --free-haul 300 --output ordinates.csv; explains balance points, final surplus/import, overhaul is an average-haul estimate that may differ from the contract's chord method.",
+      "files": [],
+      "assertions": [
+        "Uses mass_haul.py with --free-haul 300",
+        "Asks for or applies a fill (shrinkage) factor from the geotechnical report",
+        "Warns the overhaul is an estimate and the contract method decides"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "schedule-updating",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are UPD01.xer to UPD06.xer. Is the finish date at risk even though it has not moved yet?",
+      "expected_output": "Runs update_trend.py on all six updates and reads the lowest-float and near-critical columns as early warning, not only the finish slip.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/update_trend.py with all six files",
+        "Discusses min_float_days or near_critical trend",
+        "Does not conclude 'no risk' only because the finish has not moved"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare UPD06.xer and UPD07.xer for the monthly report.",
+      "expected_output": "Runs schedule_compare.py with --mode update, reports finish movement, float changes, critical-set churn and logic changes for the change log.",
+      "files": [],
+      "assertions": [
+        "Uses schedule_compare.py with --mode update",
+        "Reports logic changes (relationships added or removed) separately from date movement"
+      ]
+    }
+  ]
+}

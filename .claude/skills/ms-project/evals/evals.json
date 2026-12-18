@@ -1,0 +1,43 @@
+{
+  "skill_name": "ms-project",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My tasks in MS Project don't move when the predecessor slips. How do I find and fix the cause?",
+      "expected_output": "Checks the task mode (Auto Scheduled vs Manual) first, then Constraint Type (typing a Start date or dragging a bar sets Start No Earlier Than), then the 'Tasks will always honor their constraint dates' option. Gives the filter for Constraint Type not equal to As Soon As Possible and says to set Auto Scheduled and As Soon As Possible.",
+      "files": [],
+      "assertions": [
+        "Mentions manually scheduled tasks as a cause",
+        "Mentions Start No Earlier Than (SNET) or another constraint set by typing/dragging",
+        "Mentions the 'Tasks will always honor their constraint dates' option",
+        "Gives a concrete filter or audit step to find constrained or manual tasks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are halfway through a 30-month project. How do I update the MS Project schedule and report progress against the baseline without corrupting the next update?",
+      "expected_output": "Uses a status date, updates actual start/finish and remaining duration from site records, has Split In-Progress Tasks on and the Calculation options set, and does not type % complete for duration tasks or use Update Project/Mark on Track as real progress. Keeps Baseline 0 unchanged and uses the Tracking Gantt/Variance table.",
+      "files": [],
+      "assertions": [
+        "Sets a status date",
+        "Uses actual start/finish and remaining duration rather than typing % complete",
+        "Mentions Split In-Progress Tasks and the Calculation options",
+        "Warns that Update Project as scheduled / Mark on Track only seed planned dates",
+        "Keeps the approved baseline unchanged and reports variance against it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need to send our MS Project schedule to a contractor using Primavera P6 and to Navisworks TimeLiner. What do we export and what breaks?",
+      "expected_output": "Saves MSPDI XML for P6 (the format P6 and the schedule check read), notes the known conversion losses (calendars, lags, constraints, activity IDs, LOE, summaries) and checks conversion with schedule_compare. For Navisworks TimeLiner uses the Microsoft Project data source (Project installed locally) or CSV; Project desktop cannot open or save MPX anymore, convert with MPXJ if a tool needs it.",
+      "files": [],
+      "assertions": [
+        "Exports MSPDI XML",
+        "Mentions conversion pitfalls such as calendars, lags, constraints or IDs",
+        "Says to compare source and converted schedules (schedule_compare)",
+        "Names Navisworks TimeLiner's Microsoft Project data source or CSV",
+        "Says MPX is no longer opened/saved by Project desktop"
+      ]
+    }
+  ]
+}

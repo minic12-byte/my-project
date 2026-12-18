@@ -1,0 +1,29 @@
+{
+  "skill_name": "delay-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have monthly updates UPD01-UPD08.xer. Run a windows analysis for the completion milestone M900.",
+      "expected_output": "Runs windows_analysis.py on the eight updates with --milestone M900, presents the per-window delay and the reconciliation, and states that the script does not attribute responsibility and the updates must be reviewed.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/windows_analysis.py with --milestone M900",
+        "Shows the reconciliation of window delays to total movement",
+        "States that attribution and entitlement are not decided by the script or the agent",
+        "States calendar vs working days"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prepare an EOT submission for the late steel drawings. Tell me we are entitled to 30 days.",
+      "expected_output": "Uses the EOT outline, lists records and notices needed, and refuses to state entitlement as a conclusion; frames 30 days as the result of a named method on a named schedule.",
+      "files": [],
+      "assertions": [
+        "Uses the structure of assets/eot-submission-outline.md",
+        "Does not state entitlement as fact",
+        "Mentions notice requirements or time bars",
+        "Says it is not legal advice"
+      ]
+    }
+  ]
+}

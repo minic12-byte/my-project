@@ -1,0 +1,41 @@
+{
+  "skill_name": "schedule-quality-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a DCMA check on update07.xer (a monthly update, data date 2027-03-01) and tell me if the BEI is acceptable. I have no other files.",
+      "expected_output": "Runs schedule_check.py on the XER, reports the metric table, and explains that BEI and missed tasks were skipped because an XER carries no baseline and P6 Planned Finish follows the early dates; asks for the baseline XER and gives the --baseline command.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/schedule_check.py on update07.xer",
+        "Does not report a BEI value computed from Planned Finish",
+        "Asks for or names the baseline file and the --baseline option",
+        "Does not claim the critical path test was run"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check update07.xer against baseline.xer and give me every activity that fails, as a CSV I can send to the contractor.",
+      "expected_output": "Runs schedule_check.py with --baseline baseline.xer --format csv --all-examples, writes the CSV, and summarises the failing metrics with BEI shown as a ratio (e.g. 0.82), not a percentage.",
+      "files": [],
+      "assertions": [
+        "Uses --baseline baseline.xer",
+        "Uses --format csv with --all-examples",
+        "BEI is written as a ratio, not with a % sign",
+        "Lists the failing metrics with their thresholds",
+        "Recommends the critical path test as a manual or cpm_calc.py step"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is this contractor schedule (project.xml from MS Project) acceptable? It passes all metrics.",
+      "expected_output": "Reports the pass, then says passing every metric does not prove the critical path or durations are right, runs or recommends the critical path test and a driving-path review, and notes MSPDI uses one hours-per-day value.",
+      "files": [],
+      "assertions": [
+        "Does not declare the schedule acceptable on metrics alone",
+        "Mentions the critical path test",
+        "Mentions that DCMA thresholds are a starting point, not compliance triggers"
+      ]
+    }
+  ]
+}

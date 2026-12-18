@@ -1,0 +1,38 @@
+{
+  "skill_name": "alignment-corridor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "landxml_alignment.py reports 0 findings but unchecked_joints = 2 on our rail alignment with Bloss transitions. Are we done?",
+      "expected_output": "No: only clothoids are integrated; joints after other spiral types are unchecked; inspect them in the design tool; no findings is not a pass.",
+      "files": [],
+      "assertions": [
+        "Says no findings is not a pass while unchecked_joints is above 0",
+        "Says only clothoid spirals are integrated",
+        "Tells the user to check those joints in the design tool"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I check that the IFC 4.3 alignment exported from our design tool matches the LandXML design?",
+      "expected_output": "Run alignment_compare.py road.xml road.ifc with step and tolerance; it applies IfcMapConversion, compares position, direction, elevation, length; then ifc_alignment_info.py for IFC rules.",
+      "files": [],
+      "assertions": [
+        "Recommends alignment_compare.py with both files",
+        "Mentions the map conversion is applied to IFC coordinates",
+        "Mentions comparing by distance along and checking start stations"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our US file is in feet. I passed --min-k-crest 30 from the metric standard. Is that fine?",
+      "expected_output": "No: criteria are in the file unit; K 30 m/% is about 98 ft/%; convert or the check passes curves about three times too short; K_m_per_percent gives SI.",
+      "files": [],
+      "assertions": [
+        "Says criteria must be in the file's unit",
+        "Converts 30 m/% to about 98 ft/%",
+        "Mentions K_m_per_percent or SI fields"
+      ]
+    }
+  ]
+}

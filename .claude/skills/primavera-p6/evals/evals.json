@@ -1,0 +1,26 @@
+{
+  "skill_name": "primavera-p6",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I received received.xer from the contractor. What options did they schedule with?",
+      "expected_output": "Runs xer_summary.py, reports P6 version, data date, schedule options, calendars and global data warnings, and suggests importing into a scratch database first.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/xer_summary.py on received.xer",
+        "Reports schedule options and calendars",
+        "Warns about global calendars or codes on import"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can I use Planned Finish in P6 as my baseline for variance?",
+      "expected_output": "Explains that P6 resets Planned dates of not-started activities to the early dates at each reschedule, so they are not a baseline; use an assigned baseline and BL Project Finish variance.",
+      "files": [],
+      "assertions": [
+        "Says Planned dates follow early dates until the activity starts",
+        "Recommends an assigned baseline"
+      ]
+    }
+  ]
+}
